@@ -19,7 +19,7 @@
 <body>
 <main>
   <h1>Zero Dots</h1>
-  <p class="muted">Последнее обновление / Last updated: 05.12.2026</p>
+  <p class="muted">Последнее обновление / Last updated: 06.12.2026</p>
   <nav><a href="#ru">Русский</a><a href="#en">English</a><a href="delete.html">Удаление данных / Data deletion</a></nav>
 
   <section class="card" id="ru">
@@ -37,6 +37,7 @@
       <li><b>Проверка Google Play Integrity.</b> Чтобы результаты и призы были честными, игра просит Google подтвердить, что она установлена из Google Play на настоящем устройстве. Хранится только итог проверки для обезличенного идентификатора – не дольше 30 дней после окончания её срока. Одноразовый код запроса хранится не дольше суток, код ошибки проверки – 90 дней.</li>
       <li><b>Дуэли.</b> Сопернику показывается ваш ник; на сервер отправляются ход решения (процент заполнения), время и обезличенный идентификатор. Записи дуэлей удаляются через 2 дня.</li>
       <li><b>Жалобы и призы.</b> Если вы жалуетесь на ник, сохраняются идентификатор вашего устройства и ник, на который пожаловались. Призы рейтинга сервер начисляет прямо в кошелёк и сохраняет отметку о выдаче, чтобы не выдать приз дважды. Жалобы и отметки о призах удаляются через 12 месяцев.</li>
+      <li><b>Сообщения о багах.</b> Если вы сообщаете о баге («Настройки» → «Сообщить о баге» или окно в игре), на сервер уходят ваш текст, обезличенный идентификатор устройства, версия игры, язык, модель телефона и версия Android, номер уровня и место, откуда отправлено. Мы читаем сообщение, чтобы найти и исправить ошибку; за подтверждённый баг начисляем подсказки в кошелёк. Не пишите в сообщении личных данных. Рассмотренные сообщения удаляются через 180 дней, нерассмотренные – через год, все – вместе с вашими данными.</li>
       <li><b>Аккаунт Google Play Игр.</b> Играть можно без входа. Вход обязателен только перед покупкой кристаллов и стартового набора – чтобы купленное не потерялось при смене или сбросе телефона. При входе Google передаёт игре ваш идентификатор игрока и имя в Play Играх. Сервер хранит связь идентификатора устройства с идентификатором игрока, чтобы кошелёк, призы и суточный лимит очков были общими для всех ваших телефонов, – до удаления ваших данных. Прогресс (уровни, звёзды, рекорды, ник, ключ устройства) сохраняется в «Сохранённых играх» вашего аккаунта Google – в скрытой папке приложения на Google Диске, доступной только этой игре. Баланс кристаллов в облачное сохранение больше не попадает: он хранится в кошельке на сервере.</li>
       <li><b>Покупки и подписка.</b> Платежи обрабатывает Google Play. Мы не видим данные вашей карты. Прежде чем выдать товар, сервер проверяет покупку в Google Play и начисляет её в кошелёк. Он хранит:
         <ul>
@@ -61,13 +62,13 @@
     <ul>
       <li>Google Play (установка, покупки, проверка покупок и возвратов), Google Play Игры (вход, облачное сохранение), резервное копирование Android – <a href="https://policies.google.com/privacy">политика Google</a>.</li>
       <li>Google AdMob (реклама) – <a href="https://policies.google.com/technologies/ads">как Google использует данные в рекламе</a>.</li>
-      <li>Supabase (сервер игры: кошелёк, покупки, награды, рейтинг, дуэли, жалобы, призы, проверки устройства, привязка к Play Играм, настройки игры) – <a href="https://supabase.com/privacy">политика Supabase</a>.</li>
+      <li>Supabase (сервер игры: кошелёк, покупки, награды, рейтинг, дуэли, жалобы, сообщения о багах, призы, проверки устройства, привязка к Play Играм, настройки игры) – <a href="https://supabase.com/privacy">политика Supabase</a>.</li>
     </ul>
 
     <h2 id="delete">Как удалить свои данные</h2>
     <p>Подробно – на странице <a href="delete.html">удаления данных</a>.</p>
     <ol>
-      <li>В игре: «Настройки» → «Удалить мои онлайн-данные» → «Удалить». С сервера сразу удаляются результаты, ник, записи дуэлей и жалоб, проверки устройства, привязка к Play Играм, кошелёк этого телефона с историей и купленными предметами, награда за вход, счётчики запросов и хэш секретного ключа. Если к вашему аккаунту Play Игр не привязаны другие телефоны, удаляется и кошелёк аккаунта. <b>Кристаллы, подсказки и предметы при этом пропадают навсегда</b>; прогресс уровней на телефоне остаётся, подписку Plus можно восстановить в магазине.</li>
+      <li>В игре: «Настройки» → «Удалить мои онлайн-данные» → «Удалить». С сервера сразу удаляются результаты, ник, записи дуэлей и жалоб, сообщения о багах, проверки устройства, привязка к Play Играм, кошелёк этого телефона с историей и купленными предметами, награда за вход, счётчики запросов и хэш секретного ключа. Если к вашему аккаунту Play Игр не привязаны другие телефоны, удаляется и кошелёк аккаунта. <b>Кристаллы, подсказки и предметы при этом пропадают навсегда</b>; прогресс уровней на телефоне остаётся, подписку Plus можно восстановить в магазине.</li>
       <li>Или по почте: напишите на <a href="mailto:nexaterai@gmail.com?subject=Zero%20Dots%20data%20deletion">nexaterai@gmail.com</a> с темой «Zero Dots – удаление данных» и укажите ник (он виден в «Настройках»). В течение 30 дней мы удалим те же данные и ответим на письмо.</li>
       <li>Облачное сохранение удаляется вами: приложение «Google Play Игры» → профиль → Настройки → Удалить данные игры, либо Google Диск → Настройки → Управление приложениями → Zero Dots → Удалить скрытые данные.</li>
       <li>Данные на телефоне удаляются вместе с игрой.</li>
@@ -100,6 +101,7 @@
       <li><b>Google Play Integrity check.</b> To keep results and prizes fair, the game asks Google to confirm it was installed from Google Play on a genuine device. Only the verdict for the pseudonymous identifier is stored, for no longer than 30 days after it expires. The one-time request code is kept for at most a day, a check error code for 90 days.</li>
       <li><b>Duels.</b> Your opponent sees your nickname; your solving progress (percent filled), time and the pseudonymous identifier are sent to the server. Duel records are deleted after 2 days.</li>
       <li><b>Reports and prizes.</b> If you report a nickname, your device identifier and the reported nickname are stored. Leaderboard prizes are credited by the server directly to your wallet, and a prize record is kept so a prize is not paid twice. Reports and prize records are deleted after 12 months.</li>
+      <li><b>Bug reports.</b> If you report a bug (Settings → “Report a bug” or the in-game window), the server receives your text, the pseudonymous device identifier, game version, language, phone model and Android version, level number and where it was sent from. We read the report to find and fix the bug; for a confirmed bug we credit hints to your wallet. Please don't include personal data in the report. Reviewed reports are deleted after 180 days, unreviewed ones after a year, and all of them together with your data.</li>
       <li><b>Google Play Games account.</b> You can play without signing in. Sign-in is required only before buying crystals or the starter pack – so that purchases are not lost when you change or reset your phone. When you sign in, Google provides your Play Games player ID and display name. The server stores the link between the device identifier and the player ID, so that your wallet, prizes and daily points limit are shared across your phones, until you delete your data. Progress (levels, stars, records, nickname, device key) is stored in Saved Games of your Google account – a hidden app folder in Google Drive that only this game can access. The crystal balance is no longer part of the cloud save: it is kept in the server wallet.</li>
       <li><b>Purchases and subscription.</b> Payments are processed by Google Play. We never see your card details. Before an item is granted, the server checks the purchase with Google Play and credits it to your wallet. It stores:
         <ul>
@@ -124,13 +126,13 @@
     <ul>
       <li>Google Play (installs, purchases, purchase and refund checks), Google Play Games (sign-in, cloud save), Android backup – <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
       <li>Google AdMob (ads) – <a href="https://policies.google.com/technologies/ads">how Google uses data in ads</a>.</li>
-      <li>Supabase (game server: wallet, purchases, rewards, leaderboard, duels, reports, prizes, device checks, Play Games links, game settings) – <a href="https://supabase.com/privacy">Supabase Privacy Policy</a>.</li>
+      <li>Supabase (game server: wallet, purchases, rewards, leaderboard, duels, reports, bug reports, prizes, device checks, Play Games links, game settings) – <a href="https://supabase.com/privacy">Supabase Privacy Policy</a>.</li>
     </ul>
 
     <h2 id="delete-en">How to delete your data</h2>
     <p>Details are on the <a href="delete.html#en">data deletion page</a>.</p>
     <ol>
-      <li>In the game: Settings → “Delete my online data” → Delete. The server immediately deletes results, nickname, duel and report records, device checks, the Play Games link, this phone's wallet with its history and purchased items, the daily reward state, request counters and the secret key hash. If no other phones are linked to your Play Games account, the account wallet is deleted too. <b>Crystals, hints and items are lost for good</b>; level progress on the phone stays, and Plus can be restored in the shop.</li>
+      <li>In the game: Settings → “Delete my online data” → Delete. The server immediately deletes results, nickname, duel and report records, bug reports, device checks, the Play Games link, this phone's wallet with its history and purchased items, the daily reward state, request counters and the secret key hash. If no other phones are linked to your Play Games account, the account wallet is deleted too. <b>Crystals, hints and items are lost for good</b>; level progress on the phone stays, and Plus can be restored in the shop.</li>
       <li>Or by email: write to <a href="mailto:nexaterai@gmail.com?subject=Zero%20Dots%20data%20deletion">nexaterai@gmail.com</a> with the subject “Zero Dots data deletion” and include your nickname (shown in Settings). Within 30 days we delete the same data and reply to your email.</li>
       <li>You delete the cloud save yourself: Google Play Games app → profile → Settings → Delete game data, or Google Drive → Settings → Manage apps → Zero Dots → Delete hidden app data.</li>
       <li>Data on the phone is removed when you uninstall the game.</li>
