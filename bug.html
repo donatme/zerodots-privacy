@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Zero Dots – отчёт о баге</title>
+<!-- Страница из письма о баге (Edge bug_mail): показывает отчёт и по нажатию одобряет или отклоняет его.
+     Без подписи из письма (s) сервер отчёт не отдаёт. -->
+<style>
+  :root { --bg:#F3EEE6; --card:#fff; --text:#2B2A33; --muted:#6f6a78; --accent:#3D7DF2; --ok:#2E9E5B; --no:#8A8494;
+          --quote:#F7F4EF; --bad:#D0443E; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1d1c22; --card:#26252c; --text:#ecebf0; --muted:#a8a4b2;
+          --accent:#7fa8ff; --ok:#3fbf73; --no:#6d6878; --quote:#1f1e24; --bad:#ff6b63; } }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:24px 16px 48px; }
+  .card { background:var(--card); border-radius:20px; padding:24px; margin:16px 0; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  .muted { color:var(--muted); }
+  .quote { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--quote); border-left:4px solid var(--accent);
+           border-radius:8px; padding:12px 14px; margin:16px 0; }
+  table { border-collapse:collapse; font-size:14px; }
+  td { padding:3px 16px 3px 0; vertical-align:top; overflow-wrap:anywhere; }
+  td:first-child { color:var(--muted); white-space:nowrap; }
+  .buttons { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+  button { font:inherit; font-weight:700; color:#fff; border:0; border-radius:12px; padding:14px 22px; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  .ok { background:var(--ok); } .no { background:var(--no); }
+  .result { font-weight:700; margin-top:16px; }
+  .bad { color:var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <div class="card" id="card">
+    <h1 id="title">Отчёт о баге</h1>
+    <p class="muted" id="sub">Загружаем…</p>
+    <div id="body"></div>
+  </div>
+</main>
+<script>
+(() => {
+  const FN = "https://nlnfezghndmnmoofbjcm.supabase.co/functions/v1/bug_mail";
+  const REWARD = 10;
+  const q = new URLSearchParams(location.search);
+  const id = Number(q.get("id")), sig = q.get("s") || "", want = q.get("a") === "reject" ? "reject" : "approve";
+  const $ = (x) => document.getElementById(x);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const STATUS = { new: "ждёт решения", approved: "одобрен", rejected: "отклонён" };
+
+  async function call(body) {
+    let res;
+    try {
+      res = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({ id, sig, ...body }) });
+    } catch { return { ok: false, error: "net" }; }
+    try { return await res.json(); } catch { return { ok: false, error: "net" }; }
+  }
+
+  function fail(err) {
+    $("sub").textContent = "";
+    const msg = err === "link" ? "Ссылка неверная или неполная – откройте её из письма."
+      : err === "gone" ? "Отчёта больше нет: его удалили вместе с данными игрока или по сроку хранения."
+      : "Сервер не ответил – обновите страницу через минуту.";
+    $("body").replaceChildren(el("p", "bad", msg));
+  }
+
+  function show(r, note) {
+    $("title").textContent = "Баг #" + r.id;
+    $("sub").textContent = "Отправлен " + r.created + " · " + (STATUS[r.status] || r.status)
+      + (r.reviewed ? " " + r.reviewed : "");
+    const box = [el("div", "quote", r.body)];
+    const t = el("table");
+    for (const [k, v] of r.facts) { const tr = el("tr"); tr.append(el("td", "", k), el("td", "", v)); t.append(tr); }
+    box.push(t);
+    if (note) box.push(el("p", "result", note));
+    if (r.status === "new") {
+      const ok = el("button", "ok", "Одобрить – игроку +" + REWARD + " подсказок");
+      const no = el("button", "no", "Отклонить");
+      const row = el("div", "buttons");
+      row.append(...(want === "reject" ? [no, ok] : [ok, no]));
+      const decide = async (approve) => {
+        ok.disabled = no.disabled = true;
+        const a = await call({ action: "review", approve });
+        if (!a.ok) {
+          ok.disabled = no.disabled = false;
+          const p = row.nextElementSibling && row.nextElementSibling.classList.contains("bad") ? row.nextElementSibling : el("p", "bad");
+          p.textContent = a.error === "link" ? "Ссылка неверная." : "Не получилось – попробуйте ещё раз.";
+          row.after(p);
+          return;
+        }
+        const s = a.report.status;
+        show(a.report, !a.changed ? "Отчёт уже был рассмотрен раньше – ничего не изменилось."
+          : s === "approved" ? "Одобрено: игроку начислено " + REWARD + " подсказок – он увидит их при следующем входе в игру."
+          : "Отклонено: подсказки не начисляются.");
+      };
+      ok.onclick = () => decide(true);
+      no.onclick = () => decide(false);
+      box.push(row);
+    }
+    $("body").replaceChildren(...box);
+  }
+
+  if (!Number.isSafeInteger(id) || id <= 0 || !sig) { fail("link"); return; }
+  call({ action: "view" }).then((a) => a.ok ? show(a.report) : fail(a.error));
+})();
+</script>
+</body>
+</html>
