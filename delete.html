@@ -19,7 +19,7 @@
 <body>
 <main>
   <h1>Zero Dots</h1>
-  <p class="muted">Последнее обновление / Last updated: 11.12.2026</p>
+  <p class="muted">Последнее обновление / Last updated: 20.12.2026</p>
   <nav><a href="#ru">Русский</a><a href="#en">English</a><a href="privacy.html">Политика / Privacy Policy</a></nav>
 
   <section class="card" id="ru">
@@ -37,7 +37,8 @@
       <li>результаты в рейтинге, ник, записи дуэлей и жалоб, сообщения о багах;</li>
       <li>кошелёк: кристаллы, подсказки, заморозки, купленные предметы и история операций; состояние награды за вход;</li>
       <li>привязка к аккаунту Google Play Игр; если к аккаунту не привязаны другие телефоны – и кошелёк аккаунта;</li>
-      <li>проверки устройства Play Integrity, счётчики запросов, хэш секретного ключа устройства.</li>
+      <li>проверки устройства Play Integrity, счётчики запросов, хэш секретного ключа устройства;</li>
+      <li>статистика игры этого устройства на нашем сервере.</li>
     </ul>
     <p><b>Кристаллы, подсказки и предметы после удаления не восстанавливаются.</b> Подписку Zero Dots Plus удаление не отменяет – её отменяют в Google Play (Платежи и подписки).</p>
 
@@ -46,6 +47,7 @@
       <li>записи о покупках без связи с устройством и аккаунтом – до 400 дней, для учёта платежей и возвратов;</li>
       <li>необратимый хэш токена покупки без других данных – бессрочно, чтобы одну покупку нельзя было засчитать дважды;</li>
       <li>отметки о призах аккаунта, у которого остались другие телефоны, – до 12 месяцев;</li>
+      <li>события игры в Google Analytics для Firebase связаны только со случайным номером установки: игра стирает его с телефона, когда запрос отправлен (или когда вы удаляете игру), а у Google эти события удаляются сами через 2 месяца;</li>
       <li>технические журналы сервера – ограниченное время по правилам Supabase.</li>
     </ul>
 
@@ -68,7 +70,8 @@
       <li>leaderboard results, nickname, duel and report records, bug reports;</li>
       <li>wallet: crystals, hints, freezes, purchased items and operation history; daily reward state;</li>
       <li>the link to your Google Play Games account; if no other phones are linked to the account, the account wallet too;</li>
-      <li>Play Integrity device checks, request counters, the device secret key hash.</li>
+      <li>Play Integrity device checks, request counters, the device secret key hash;</li>
+      <li>this device's game statistics on our server.</li>
     </ul>
     <p><b>Crystals, hints and items cannot be restored after deletion.</b> Deletion does not cancel Zero Dots Plus – cancel it in Google Play (Payments &amp; subscriptions).</p>
 
@@ -77,6 +80,7 @@
       <li>purchase records without the link to your device and account – up to 400 days, for payment and refund accounting;</li>
       <li>a one-way hash of the purchase token with no other data – indefinitely, so the same purchase can never be counted twice;</li>
       <li>prize records of an account that still has other phones – up to 12 months;</li>
+      <li>game events in Google Analytics for Firebase are linked only to a random installation number: the game erases it from the phone once the request is sent (or when you uninstall the game), and Google deletes these events automatically after 2 months;</li>
       <li>server technical logs – for a limited time under Supabase rules.</li>
     </ul>
 

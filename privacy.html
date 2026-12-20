@@ -19,7 +19,7 @@
 <body>
 <main>
   <h1>Zero Dots</h1>
-  <p class="muted">Последнее обновление / Last updated: 13.12.2026</p>
+  <p class="muted">Последнее обновление / Last updated: 20.12.2026</p>
   <nav><a href="#ru">Русский</a><a href="#en">English</a><a href="delete.html">Удаление данных / Data deletion</a></nav>
 
   <section class="card" id="ru">
@@ -45,7 +45,7 @@
           <li>только необратимый хэш токена покупки, без других данных, – бессрочно, чтобы одну покупку нельзя было засчитать дважды;</li>
           <li>состояние подписки Zero Dots Plus (срок действия) – в кошельке;</li>
           <li>для бонуса Plus (кристаллы за каждый оплаченный месяц) – номер заказа подписки, номер продления, хэш токена и кошелёк, получивший кристаллы, – чтобы бонус за один заказ не выдавался дважды; удаляется вместе с кошельком;</li>
-          <li>покупку «Без рекламы навсегда» – как предмет кошелька; она переходит на ваши другие телефоны (не больше 5) при восстановлении покупок.</li>
+          <li>покупку «Без рекламы навсегда» – как предмет кошелька; она переходит на ваши другие телефоны (не больше 20) при восстановлении покупок.</li>
         </ul>
         Если Google вернул деньги, сервер раз в сутки получает список возвратов от Google и списывает возвращённое из кошелька (в том числе бонус Plus за возвращённый месяц и покупку «Без рекламы навсегда»). Подписку Plus можно отменить в любой момент в Google Play (Платежи и подписки).</li>
       <li><b>Реклама.</b> Игра может показывать рекламу через Google AdMob. AdMob может использовать рекламный идентификатор устройства и данные об использовании по правилам Google. Подписка Plus и покупка «Без рекламы навсегда» отключают рекламу между уровнями; ролики за награду (по вашему выбору) остаются. Сервер считает только число просмотренных роликов за день в кошельке – чтобы соблюдать дневной лимит наград.</li>
@@ -58,7 +58,7 @@
 
     <h2>Чего мы не делаем</h2>
     <ul>
-      <li>Не собираем имя, почту, телефон, контакты, геолокацию, фото и файлы.</li>
+      <li>Не собираем почту, телефон, контакты, точную геолокацию, фото и файлы. Настоящее имя не спрашиваем: в рейтинге виден ник (при входе в Google Play Игры он берётся из вашего имени игрока, его можно сменить). Примерный регион по IP-адресу определяют реклама и статистика Google – см. выше.</li>
       <li>Не продаём данные и не передаём их третьим лицам, кроме перечисленных ниже сервисов, которые нужны для работы игры.</li>
     </ul>
 
@@ -78,7 +78,7 @@
       <li>Облачное сохранение удаляется вами: приложение «Google Play Игры» → профиль → Настройки → Удалить данные игры, либо Google Диск → Настройки → Управление приложениями → Zero Dots → Удалить скрытые данные.</li>
       <li>Данные на телефоне удаляются вместе с игрой.</li>
     </ol>
-    <p>Что остаётся после удаления: записи о покупках без связи с устройством и аккаунтом – до 400 дней (учёт платежей и возвратов); хэш токена покупки – бессрочно (защита от повторной выдачи); отметки о призах аккаунта Play Игр, у которого остались другие телефоны, – до 12 месяцев.</p>
+    <p>Что остаётся после удаления: записи о покупках без связи с устройством и аккаунтом – до 400 дней (учёт платежей и возвратов); хэш токена покупки – бессрочно (защита от повторной выдачи); отметки о призах аккаунта Play Игр, у которого остались другие телефоны, – до 12 месяцев; события игры в Google Analytics для Firebase связаны только со случайным номером установки: игра стирает его с телефона, когда запрос отправлен (или когда вы удаляете игру), а у Google эти события удаляются сами через 2 месяца.</p>
     <p>Сроки хранения без запроса на удаление: результаты рейтинга – пока существует рейтинг; кошелёк, история, награда за вход, привязка к Play Играм – пока вы пользуетесь игрой; хэш ключа устройства – до 13 месяцев без игры (если кошелёк пуст и покупок нет); IP-адрес, счётчики запросов и дуэли – 2 дня; события статистики – 90 дней (сводные числа без устройства – дольше), в Firebase – 2 месяца; анонимные счётчики первых минут – 400 дней; одноразовый код проверки – 1 день; проверка устройства – до 30 дней после окончания срока; ошибки проверки – 90 дней; жалобы и призы – 12 месяцев; записи о покупках – 400 дней.</p>
 
     <h2>Основания и ваши права</h2>
@@ -114,7 +114,7 @@
           <li>only a one-way hash of the purchase token, with no other data – indefinitely, so the same purchase can never be counted twice;</li>
           <li>the Zero Dots Plus subscription state (expiry) – in the wallet;</li>
           <li>for the Plus bonus (crystals for every paid month) – the subscription order number, renewal number, token hash and the wallet that received the crystals, so the bonus for one order is never given twice; deleted together with the wallet;</li>
-          <li>the “No ads forever” purchase – as a wallet item; it moves to your other phones (up to 5) when you restore purchases.</li>
+          <li>the “No ads forever” purchase – as a wallet item; it moves to your other phones (up to 20) when you restore purchases.</li>
         </ul>
         If Google refunds a payment, the server fetches the list of refunds from Google once a day and removes the refunded items from the wallet (including the Plus bonus for a refunded month and the “No ads forever” purchase). You can cancel Plus at any time in Google Play (Payments &amp; subscriptions).</li>
       <li><b>Ads.</b> The game may show ads via Google AdMob. AdMob may use the device advertising ID and usage data under Google's policies. Plus and the “No ads forever” purchase turn off ads between levels; optional reward videos stay available. The server only counts the number of reward videos watched per day in the wallet, to enforce the daily reward limit.</li>
@@ -127,7 +127,7 @@
 
     <h2>What we don't do</h2>
     <ul>
-      <li>We don't collect your name, email, phone number, contacts, location, photos or files.</li>
+      <li>We don't collect your email, phone number, contacts, precise location, photos or files. We don't ask for your real name: the leaderboard shows a nickname (with Google Play Games sign-in it is taken from your player name, and you can change it). Google ads and statistics derive an approximate region from the IP address – see above.</li>
       <li>We don't sell data or share it with third parties except the services listed below, which the game needs to work.</li>
     </ul>
 
@@ -147,7 +147,7 @@
       <li>You delete the cloud save yourself: Google Play Games app → profile → Settings → Delete game data, or Google Drive → Settings → Manage apps → Zero Dots → Delete hidden app data.</li>
       <li>Data on the phone is removed when you uninstall the game.</li>
     </ol>
-    <p>What is kept after deletion: purchase records without the link to your device and account – up to 400 days (payment and refund accounting); the purchase token hash – indefinitely (protection against double crediting); prize records of a Play Games account that still has other phones – up to 12 months.</p>
+    <p>What is kept after deletion: purchase records without the link to your device and account – up to 400 days (payment and refund accounting); the purchase token hash – indefinitely (protection against double crediting); prize records of a Play Games account that still has other phones – up to 12 months; game events in Google Analytics for Firebase are linked only to a random installation number: the game erases it from the phone once the request is sent (or when you uninstall the game), and Google deletes these events automatically after 2 months.</p>
     <p>Retention without a deletion request: leaderboard results – while the leaderboard exists; wallet, history, daily reward state, Play Games link – while you use the game; device key hash – up to 13 months without play (if the wallet is empty and there are no purchases); IP address, request counters and duels – 2 days; statistics events – 90 days (daily totals without a device link – longer), in Firebase – 2 months; anonymous first-minutes counters – 400 days; one-time check code – 1 day; device check – up to 30 days after it expires; check errors – 90 days; reports and prizes – 12 months; purchase records – 400 days.</p>
 
     <h2>Legal bases and your rights</h2>
